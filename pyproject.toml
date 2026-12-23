@@ -1,0 +1,37 @@
+[project]
+name = "pm-flake8-checker"
+description = "PlayetMgr backend house-style flake8 plugin (PM rules)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "morris", email = "cc12703@gmail.com" }
+]
+requires-python = ">=3.9"
+dependencies = [
+    "flake8>=7.0",
+]
+dynamic = ["version"]
+
+[project.entry-points."flake8.extension"]
+PM = "pm_flake8_checker:PMChecker"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.hatch.version]
+source = "vcs"
+tag-pattern = '^v(?P<version>\d+\.\d+\.\d+)$'
+fallback-version = "0.0.0"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pm_flake8_checker"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
